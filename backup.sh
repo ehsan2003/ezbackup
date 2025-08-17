@@ -24,16 +24,16 @@ TIMESTAMP=$(date "+%Y-%m-%d_%H-%M-%S")
 # Function to send a text message
 send_message() {
     local message_text="$1"
-    curl -s -X POST "${BOT_BASE_URL}${BOT_TOKEN}/sendMessage" \
+    curl -f -s -X POST "${BOT_BASE_URL}${BOT_TOKEN}/sendMessage" \
         -d "chat_id=${CHAT_ID}" \
-        -d "text=${message_text}" > /dev/null
+        -d "text=${message_text}" 
 }
 
 # Function to send a file/document
 send_document() {
     local file_path="$1"
     local caption="$2"
-    curl -s -X POST "${BOT_BASE_URL}${BOT_TOKEN}/sendDocument" \
+    curl -f  -s -X POST "${BOT_BASE_URL}${BOT_TOKEN}/sendDocument" \
         -F "chat_id=${CHAT_ID}" \
         -F "document=@${file_path}" \
         -F "caption=${caption}" > /dev/null

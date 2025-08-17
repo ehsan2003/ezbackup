@@ -1,6 +1,6 @@
 # ---- Builder Stage ----
 # This stage compiles the 'cronwait' utility.
-FROM rust:1-slim as builder
+FROM rust:1-slim AS builder
 
 # Install cronwait from crates.io
 # Using --locked to ensure reproducible builds
@@ -10,8 +10,7 @@ RUN cargo install --locked cronwait
 # This is the main image for the backup service.
 # The BASE_IMAGE argument allows users to build this Dockerfile on top of
 # different base images, like postgres, mysql, or a plain alpine.
-ARG BASE_IMAGE=alpine:latest
-FROM ${BASE_IMAGE}
+FROM debian:bookworm-slim
 
 # Install dependencies. This script handles both apt (Debian/Ubuntu) and apk (Alpine).
 # We need bash (for the script), curl (for sending to bots), coreutils (for split/stat),
